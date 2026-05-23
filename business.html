@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hartron Skill Center | Business Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#050816;color:#f5f5f5;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at top left,#00f0ff22,transparent 25%),radial-gradient(circle at bottom right,#ff00ff22,transparent 20%);z-index:-2;}
+.glow{position:fixed;top:10%;left:5%;width:260px;height:260px;border-radius:50%;background:#00f0ff33;filter:blur(90px);animation:glowmove 10s infinite alternate;z-index:-1;}
+@keyframes glowmove{from{transform:translate(0,0);}to{transform:translate(120px,80px);}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 8%;position:sticky;top:0;background:rgba(5,8,22,.85);backdrop-filter:blur(14px);z-index:10;}
+nav .brand{color:#00f0ff;font-size:28px;font-weight:700;}
+nav .nav-links{display:flex;gap:25px;}
+nav .nav-links a{color:#f5f5f5;text-decoration:none;font-weight:500;transition:.3s;}
+nav .nav-links a:hover{color:#00f0ff;}
+.hero{padding:120px 8% 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;}
+.hero-text h1{font-size:52px;line-height:1.05;color:#ffffff;}
+.hero-text h1 span{color:#00f0ff;}
+.hero-text p{margin-top:24px;max-width:620px;line-height:1.8;color:#cfd2dd;}
+.hero-text .hero-buttons{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 30px;border-radius:999px;border:none;cursor:pointer;font-size:16px;font-weight:600;text-decoration:none;transition:.35s;box-shadow:0 0 24px rgba(0,240,255,.16);}
+.btn-primary{background:linear-gradient(135deg,#00f0ff,#ff00ff);color:#fff;}
+.btn-secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);}
+.btn:hover{transform:translateY(-4px);}
+.hero-image{display:flex;justify-content:center;}
+.hero-image .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:40px;width:100%;max-width:520px;box-shadow:0 0 40px rgba(0,255,255,.12);}
+.hero-image h2{font-size:30px;color:#ffffff;margin-bottom:18px;}
+.hero-image ul{list-style:none;color:#d0d4e0;line-height:2;}
+.section{padding:80px 8%;}
+.section-title{font-size:42px;color:#00f0ff;text-align:center;margin-bottom:40px;}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(240px,1fr));gap:28px;}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:28px;transition:.35s;}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 30px rgba(255,0,255,.13);}
+.card h3{font-size:24px;color:#fff;margin-bottom:16px;}
+.card p{color:#c8c9d1;line-height:1.75;}
+.cta-banner{padding:50px 40px;border-radius:32px;background:linear-gradient(135deg,rgba(0,240,255,.16),rgba(255,0,255,.16));border:1px solid rgba(255,255,255,.12);text-align:center;}
+.cta-banner h2{font-size:34px;margin-bottom:18px;color:#fff;}
+.cta-banner p{max-width:760px;margin:0 auto 24px;color:#d6d8e1;line-height:1.8;}
+.contact-section{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start;}
+.contact-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:35px;}
+.contact-card h3{color:#fff;margin-bottom:18px;}
+.contact-card p{color:#cfd2dd;line-height:1.8;}
+form.contact-form{display:grid;gap:18px;}
+form.contact-form input,form.contact-form textarea,form.contact-form select{width:100%;padding:16px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;outline:none;font-size:15px;}
+form.contact-form textarea{resize:vertical;min-height:160px;}
+form.contact-form button{width:100%;}
+footer{padding:28px 8%;text-align:center;color:#a7a9b5;}
+@media(max-width:1080px){.hero{grid-template-columns:1fr;}.cards{grid-template-columns:1fr 1fr;}.contact-section{grid-template-columns:1fr;}}@media(max-width:740px){nav{padding:18px 6%;}.hero{padding:100px 6% 60px;gap:32px;}.hero-text h1{font-size:42px;}.cards{grid-template-columns:1fr;}.section{padding:60px 6%;}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<nav>
+    <div class="brand">Hartron Skill Center</div>
+    <div class="nav-links">
+        <a href="portfolioproject.html">Portfolio</a>
+        <a href="#courses">Courses</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#enroll">Enroll</a>
+    </div>
+</nav>
+<section class="hero">
+    <div class="hero-text">
+        <h1>Grow your career with Hartron Skill Center</h1>
+        <p>Discover industry-focused business, digital marketing, programming, and design courses built for students and professionals. Learn modern skills, earn certificates, and get support for real projects.</p>
+        <div class="hero-buttons">
+            <a class="btn btn-primary" href="#enroll">Enroll Now</a>
+            <a class="btn btn-secondary" href="#courses">View Courses</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <div class="card">
+            <h2>Hartron Skill Center</h2>
+            <ul>
+                <li><strong>Location:</strong> Chandigarh, India</li>
+                <li><strong>Specialty:</strong> Business training, IT skills, freelancing, and career coaching</li>
+                <li><strong>Program Type:</strong> Short-term certificates & practical bootcamps</li>
+                <li><strong>Support:</strong> Live support, project mentoring, placement guidance</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<section id="courses" class="section">
+    <h2 class="section-title">Featured Courses</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Digital Marketing Mastery</h3>
+            <p>Learn SEO, social media advertising, Google Ads, content strategy, and analytics to grow brands online. Designed for business owners and marketing aspirants.</p>
+        </div>
+        <div class="card">
+            <h3>Web Development Bootcamp</h3>
+            <p>Build responsive websites using HTML, CSS, JavaScript, and Bootstrap. Includes real-world projects, portfolio creation, and live code reviews.</p>
+        </div>
+        <div class="card">
+            <h3>Graphic Design & UI</h3>
+            <p>Master Figma, Adobe XD, and design fundamentals to create premium landing pages, brand visuals, and professional UI mockups.</p>
+        </div>
+    </div>
+</section>
+<section id="why-us" class="section">
+    <div class="cta-banner">
+        <h2>Why choose Hartron Skill Center?</h2>
+        <p>We focus on practical skill development, real-world projects, and 1-on-1 mentorship. Every course is crafted to help you launch a career, build confidence, and get noticed by recruiters.</p>
+    </div>
+</section>
+<section id="enroll" class="section">
+    <h2 class="section-title">Enrollment & Contact</h2>
+    <div class="contact-section">
+        <div class="contact-card">
+            <h3>Submit your inquiry</h3>
+            <p>Fill the enrollment form and a message will be prepared to send directly to <strong>ms13333339@gmail.com</strong>. You can use your email client to send the details instantly.</p>
+        </div>
+        <form id="inquiry-form" class="contact-form">
+            <input type="text" id="name" placeholder="Your Full Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+            <select id="course" required>
+                <option value="">Select Course of Interest</option>
+                <option value="Digital Marketing Mastery">Digital Marketing Mastery</option>
+                <option value="Web Development Bootcamp">Web Development Bootcamp</option>
+                <option value="Graphic Design ;& UI">Graphic Design & UI</option>
+            </select>
+            <textarea id="message" placeholder="Tell us what you want to learn" required></textarea>
+            <button type="submit" class="btn btn-primary">Send Inquiry</button>
+        </form>
+    </div>
+</section>
+<footer>
+    <p>© 2026 Hartron Skill Center Landing Page | Built as a premium business project.</p>
+</footer>
+<script>
+const form = document.getElementById('inquiry-form');
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const course = document.getElementById('course').value;
+    const message = document.getElementById('message').value.trim();
+    const subject = encodeURIComponent('Hartron Course Inquiry from ' + name);
+    const body = encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Phone: ' + phone + '\n' +
+        'Course Interested: ' + course + '\n\n' +
+        'Message:\n' + message + '\n'
+    );
+    window.location.href = 'mailto:ms13333339@gmail.com?subject=' + subject + '&body=' + body;
+});
+</script>
+</body>
+</html>

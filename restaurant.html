@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Neon Bistro — Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#050816;--muted:#cfcfcf;--accent1:#00f0ff;--accent2:#ff00ff}
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:#fff;margin:0;padding-bottom:60px}
+    .wrap{max-width:1200px;margin:28px auto;padding:24px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    h1{color:var(--accent1);margin:0}
+    .sub{color:var(--muted);margin-top:6px}
+
+    /* Featured hero */
+    .hero{display:flex;gap:24px;align-items:center;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:22px;border-radius:16px;border:1px solid rgba(255,255,255,0.04)}
+    .hero .badge{background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:8px 14px;border-radius:999px;color:#011;font-weight:700}
+    .hero img{width:160px;height:120px;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,0.06)}
+
+    /* Menu grid */
+    .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+    .dish{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.04);transition:transform .28s,box-shadow .28s}
+    .dish:hover{transform:translateY(-8px);box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+    .dish img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .dish h3{margin:12px 0 6px;color:var(--accent2)}
+    .dish p{color:var(--muted);margin:0 0 10px}
+    .price{font-weight:700;color:var(--accent1)}
+    .btn{display:inline-block;padding:10px 16px;border-radius:30px;background:linear-gradient(45deg,var(--accent1),var(--accent2));color:#fff;text-decoration:none;border:none;cursor:pointer}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+    .modal.open{opacity:1;pointer-events:auto}
+    .modal-card{background:linear-gradient(180deg,#071026, #091225);padding:20px;border-radius:12px;max-width:520px;width:94%;border:1px solid rgba(255,255,255,0.06)}
+    .modal-card h3{margin:0 0 8px;color:var(--accent1)}
+    .modal-card p{color:var(--muted)}
+    .modal-actions{margin-top:14px;display:flex;gap:12px;justify-content:flex-end}
+
+    /* Footer/CTA */
+    .cta{margin-top:18px;display:flex;gap:12px}
+
+    @media(max-width:800px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero img{width:100%;height:160px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Neon Bistro</h1>
+        <div class="sub">Premium demo restaurant — responsive menu, images, and ordering modal</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <a class="btn" href="restaurant.html" onclick="openLive(event)">Go Live</a>
+        <span id="live" style="display:none;background:#22c55e;color:#022;padding:6px 10px;border-radius:999px;font-weight:700">Live</span>
+      </div>
+    </header>
+
+    <section class="hero" style="margin-top:18px">
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:12px"><span class="badge">Featured</span><strong style="color:var(--muted)">Open for demo orders</strong></div>
+        <p style="color:var(--muted);margin-top:12px;max-width:700px">This restaurant demo shows a modern, exam-ready frontend: responsive layout, attractive images, clear CTAs, and an order confirmation modal. Use it to demonstrate UI/UX and JavaScript interaction skills.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80" alt="Neon Bistro" onerror="this.onerror=null;this.src='https://via.placeholder.com/1400x900/111827/00f0ff?text=Image+Unavailable'" />
+    </section>
+
+    <h2 style="margin-top:30px;color:var(--accent1)">Menu</h2>
+    <div class="menu" id="menu">
+      <!-- Dishes will be injected here -->
+    </div>
+
+  </div>
+
+  <div class="modal" id="orderModal" role="dialog" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <h3 id="modal-title">Item</h3>
+      <p id="modal-desc">Description</p>
+      <div style="margin-top:12px"><strong>Price: </strong><span id="modal-price"></span></div>
+      <div style="margin-top:12px"><img id="modal-img" src="" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:8px" onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x800/111827/00f0ff?text=Image+Unavailable'"/></div>
+      <div class="modal-actions">
+        <button class="btn" onclick="confirmOrder()">Confirm Order</button>
+        <button class="btn" style="background:#333" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dishes = [
+      {name:'Margherita Blaze Pizza',desc:'Fresh mozzarella, basil, and tomato sauce on a thin crust',price:349,img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Neon Burger',desc:'Juicy beef patty with cheddar, lettuce, and special sauce',price:299,img:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Galaxy Pasta',desc:'Creamy Alfredo pasta with fresh herbs and parmesan',price:269,img:'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=1200&q=80'},      {name:'Aurora Wrap',desc:'Spicy chicken wrap with crunchy slaw and chipotle mayo',price:199,img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Stellar Sandwich',desc:'Grilled chicken sandwich with avocado and spicy mayo',price:229,img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Aurora Tacos',desc:'Soft tacos loaded with seasoned chicken and salsa',price:219,img:'https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=1200&q=80'}
+    ];
+
+    const menuEl = document.getElementById('menu');
+    dishes.forEach((d,i)=>{
+      const card = document.createElement('article');
+      card.className='dish';
+      card.innerHTML = `
+        <img src="${d.img}" alt="${d.name}" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x800/111827/00f0ff?text=Image+Unavailable'" />
+        <h3>${d.name}</h3>
+        <p>${d.desc}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <div class="price">₹${d.price}</div>
+          <div>
+            <button class="btn" onclick="openModal(${i})">Order Now</button>
+          </div>
+        </div>
+      `;
+      menuEl.appendChild(card);
+    });
+
+    const modal = document.getElementById('orderModal');
+    function openModal(index){
+      const d = dishes[index];
+      document.getElementById('modal-title').textContent = d.name;
+      document.getElementById('modal-desc').textContent = d.desc;
+      document.getElementById('modal-price').textContent = '₹' + d.price;
+      document.getElementById('modal-img').src = d.img;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    }
+    function confirmOrder(){
+      alert('Order confirmed: ' + document.getElementById('modal-title').textContent + '\nThank you!');
+      closeModal();
+    }
+
+    function openLive(e){
+      e.preventDefault();
+      window.open(window.location.href,'_blank');
+      document.getElementById('live').style.display='inline-block';
+    }
+  </script>
+</body>
+</html>
+
+

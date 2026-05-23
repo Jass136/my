@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Neon Store — Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#050816;--surface:#0b1224;--muted:#cfcfcf;--accent1:#00f0ff;--accent2:#ff00ff;--border:rgba(255,255,255,0.08)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+    .container{max-width:1200px;margin:0 auto;padding:30px 24px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    h1{margin:0;font-size:clamp(2rem,3vw,3rem);color:var(--accent1)}
+    .hero{background:linear-gradient(180deg,rgba(255,255,255,0.04),transparent),radial-gradient(circle at top left,rgba(0,240,255,0.12),transparent 25%),radial-gradient(circle at bottom right,rgba(255,0,255,0.1),transparent 30%);border:1px solid var(--border);border-radius:28px;padding:32px;display:grid;grid-template-columns:1.2fr 0.8fr;gap:28px;align-items:center;margin-top:24px;}
+    .hero-text h2{margin:0;color:#fff;font-size:clamp(1.4rem,2vw,2.2rem)}
+    .hero-text p{color:var(--muted);line-height:1.8;margin-top:18px;max-width:620px}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .tag{background:rgba(255,255,255,0.06);padding:10px 16px;border-radius:999px;color:#fff;border:1px solid rgba(255,255,255,0.08);font-size:0.95rem}
+    .hero image-container{position:relative}
+    .hero-image{width:100%;height:100%;min-height:280px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);box-shadow:0 20px 60px rgba(0,0,0,0.35);}
+    .hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-buttons{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:999px;border:none;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .25s,box-shadow .25s;box-shadow:0 0 30px rgba(0,0,0,0.12)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#050816}
+    .btn-secondary{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.12)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,0,0,0.2)}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:28px}
+    .stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:18px;border-radius:18px;text-align:center}
+    .stat strong{display:block;font-size:1.8rem;color:var(--accent1)}
+    .stat span{display:block;color:var(--muted);margin-top:8px}
+    .section-title{margin:50px 0 18px;color:var(--accent1);font-size:2rem}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+    .product-card{background:var(--surface);border:1px solid rgba(255,255,255,0.08);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+    .product-card:hover{transform:translateY(-10px);box-shadow:0 30px 70px rgba(0,0,0,0.35)}
+    .product-card img{width:100%;height:220px;object-fit:cover}
+    .product-content{padding:18px;flex:1;display:flex;flex-direction:column}
+    .product-content h3{margin:0;color:var(--accent2);font-size:1.2rem}
+    .product-content p{color:var(--muted);margin:10px 0 0;flex:1;line-height:1.6}
+    .product-meta{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .price{font-weight:700;color:var(--accent1);font-size:1.1rem}
+    .cart-panel{position:fixed;bottom:24px;right:24px;background:rgba(4,11,24,0.98);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(14px);border-radius:24px;padding:18px 22px;min-width:260px;box-shadow:0 30px 80px rgba(0,0,0,0.4);display:flex;align-items:center;gap:14px}
+    .cart-panel span{font-size:0.95rem;color:var(--muted)}
+    .cart-count{background:var(--accent1);color:#050816;font-weight:700;padding:10px 14px;border-radius:999px}
+    .cart-panel button{border:none;background:var(--accent2);color:#050816;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+    @media(max-width:980px){.hero{grid-template-columns:1fr;}.cart-panel{position:static;margin:24px auto;max-width:560px}}    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Neon Store</h1>
+        <p style="color:var(--muted);max-width:700px;margin-top:10px">A premium shopping UI built for demo and exam presentation. Explore top products, smooth interactions, and a polished frontend experience.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="shop.html" onclick="openLive(event)">Go Live</a>
+        <a class="btn btn-secondary" href="portfolioproject.html">Back to Portfolio</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Discover premium neon products with engaging UI and interactive shopping flow.</h2>
+        <p>Showcase modern web design by presenting a product gallery with high-quality images, clear pricing, and instant purchase feedback. Perfect for exams and project demos.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="scrollToProducts()">Browse Products</button>
+          <button class="btn btn-secondary" onclick="showDetails()">Why This Store?</button>
+        </div>
+        <div class="hero-tags">
+          <span class="tag">Responsive</span>
+          <span class="tag">Interactive</span>
+          <span class="tag">Modern UI</span>
+          <span class="tag">Exam ready</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80" alt="Neon store hero" onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x800/111827/00f0ff?text=Image+Unavailable'" />
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><strong>24+</strong><span>Featured products</span></div>
+      <div class="stat"><strong>98%</strong><span>Customer satisfaction</span></div>
+      <div class="stat"><strong>Fast</strong><span>Instant purchase feedback</span></div>
+    </div>
+
+    <h2 class="section-title">Featured Products</h2>
+    <div class="products" id="productGrid"></div>
+  </div>
+
+  <div class="cart-panel" id="cartPanel">
+    <div>
+      <strong>Cart</strong>
+      <div><span id="cartMessage">No items added yet.</span></div>
+    </div>
+    <div class="cart-count" id="cartCount">0</div>
+    <button onclick="checkout()">Checkout</button>
+  </div>
+
+  <script>
+    const products = [
+      {name:'Neon Headphones',desc:'Wireless headset with ambient glow and deep bass.',price:1999,img:'https://images.unsplash.com/photo-1516117172878-fd2c41f4a759?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Glow Lamp',desc:'Ambient desktop lamp with color-changing modes.',price:799,img:'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Cyber Mug',desc:'Temperature-sensitive mug with neon pattern.',price:249,img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Laser Sunglasses',desc:'UV-blocking shades with metallic flair.',price:1499,img:'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Nova Watch',desc:'Smartwatch with neon glow display and fitness tracking.',price:3499,img:'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Comet Backpack',desc:'Sleek backpack with multiple compartments and UV detail.',price:2199,img:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Aurora Hoodie',desc:'Soft hoodie with neon gradient stitching.',price:1299,img:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80'},
+      {name:'Rainbow Keyboard',desc:'Mechanical keyboard with rainbow backlight effects.',price:1499,img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80'}
+    ];
+
+    const cart = [];
+    const productGrid = document.getElementById('productGrid');
+    const cartCount = document.getElementById('cartCount');
+    const cartMessage = document.getElementById('cartMessage');
+
+    function renderProducts(){
+      products.forEach((product,index)=>{
+        const card = document.createElement('article');
+        card.className='product-card';
+        card.innerHTML = `
+          <img src="${product.img}" alt="${product.name}" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x800/111827/00f0ff?text=Image+Unavailable'" />
+          <div class="product-content">
+            <h3>${product.name}</h3>
+            <p>${product.desc}</p>
+            <div class="product-meta">
+              <div class="price">₹${product.price}</div>
+              <button class="btn btn-primary" onclick="addToCart(${index})">Buy Now</button>
+            </div>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    function addToCart(index){
+      cart.push(products[index]);
+      cartCount.textContent = cart.length;
+      cartMessage.textContent = cart.length === 1 ? '1 item in cart' : cart.length + ' items in cart';
+    }
+
+    function checkout(){
+      if(cart.length === 0){
+        alert('Your cart is empty. Add products first.');
+        return;
+      }
+      const total = cart.reduce((sum,item)=>sum+item.price,0);
+      alert(`Checkout complete!\nItems: ${cart.length}\nTotal: ${total}`);
+      cart.length = 0;
+      cartCount.textContent = 0;
+      cartMessage.textContent = 'No items added yet.';
+    }
+
+    function openLive(e){
+      e.preventDefault();
+      window.open(window.location.href,'_blank');
+    }
+
+    function scrollToProducts(){
+      document.getElementById('productGrid').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    function showDetails(){
+      alert('This shop page is built with a polished product gallery, matching images, cart interaction, and exam-ready UI design.');
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>

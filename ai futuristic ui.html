@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tic Tac Toe</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#050816;
+    overflow:hidden;
+    color:white;
+}
+
+/* Background Glow */
+
+body::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,#00f0ff33,transparent 30%),
+    radial-gradient(circle at bottom right,#ff00ff33,transparent 30%);
+    z-index:-1;
+}
+
+/* Main Container */
+
+.container{
+    width:420px;
+    padding:35px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 40px rgba(0,240,255,0.3);
+    text-align:center;
+}
+
+/* Heading */
+
+h1{
+    font-size:42px;
+    margin-bottom:15px;
+    background:linear-gradient(45deg,#00f0ff,#ff00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.status{
+    margin-bottom:25px;
+    font-size:18px;
+    color:#ddd;
+}
+
+/* Board */
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,110px);
+    gap:12px;
+    justify-content:center;
+}
+
+.cell{
+    width:110px;
+    height:110px;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+    cursor:pointer;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.cell:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00f0ff;
+}
+
+/* X and O */
+
+.x{
+    color:#00f0ff;
+    text-shadow:0 0 15px #00f0ff;
+}
+
+.o{
+    color:#ff00ff;
+    text-shadow:0 0 15px #ff00ff;
+}
+
+/* Button */
+
+button{
+    margin-top:30px;
+    padding:14px 30px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(45deg,#00f0ff,#ff00ff);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 0 20px #00f0ff;
+}
+
+/* Responsive */
+
+@media(max-width:500px){
+
+.container{
+    width:95%;
+}
+
+.board{
+    grid-template-columns:repeat(3,90px);
+}
+
+.cell{
+    width:90px;
+    height:90px;
+    font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Tic Tac Toe</h1>
+
+<div class="status" id="status">
+Your Turn (X)
+</div>
+
+<div class="board">
+
+<div class="cell" data-index="0"></div>
+<div class="cell" data-index="1"></div>
+<div class="cell" data-index="2"></div>
+
+<div class="cell" data-index="3"></div>
+<div class="cell" data-index="4"></div>
+<div class="cell" data-index="5"></div>
+
+<div class="cell" data-index="6"></div>
+<div class="cell" data-index="7"></div>
+<div class="cell" data-index="8"></div>
+
+</div>
+
+<button onclick="restartGame()">Restart Game</button>
+
+</div>
+
+<script>
+
+const cells = document.querySelectorAll(".cell");
+const statusText = document.getElementById("status");
+
+let board = ["","","","","","","","",""];
+let gameActive = true;
+
+const human = "X";
+const ai = "O";
+
+const winPatterns = [
+
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+
+    [0,4,8],
+    [2,4,6]
+
+];
+
+/* Player Click */
+
+cells.forEach(cell => {
+
+    cell.addEventListener("click", playerMove);
+
+});
+
+function playerMove(e){
+
+    const index = e.target.dataset.index;
+
+    if(board[index] !== "" || !gameActive){
+        return;
+    }
+
+    makeMove(index, human);
+
+    if(checkWinner(human)){
+        statusText.innerHTML = "🎉 You Win!";
+        gameActive = false;
+        return;
+    }
+
+    if(isDraw()){
+        statusText.innerHTML = "😎 Draw Match!";
+        gameActive = false;
+        return;
+    }
+
+    statusText.innerHTML = "🤖 AI Thinking...";
+
+    setTimeout(aiMove,700);
+
+}
+
+/* AI Move */
+
+function aiMove(){
+
+    let emptyCells = board
+    .map((value,index)=> value === "" ? index : null)
+    .filter(value => value !== null);
+
+    let randomIndex = emptyCells[Math.floor(Math.random()*emptyCells.length)];
+
+    makeMove(randomIndex, ai);
+
+    if(checkWinner(ai)){
+        statusText.innerHTML = "🤖 AI Wins!";
+        gameActive = false;
+        return;
+    }
+
+    if(isDraw()){
+        statusText.innerHTML = "😎 Draw Match!";
+        gameActive = false;
+        return;
+    }
+
+    statusText.innerHTML = "Your Turn (X)";
+
+}
+
+/* Make Move */
+
+function makeMove(index, player){
+
+    board[index] = player;
+
+    cells[index].textContent = player;
+
+    cells[index].classList.add(player.toLowerCase());
+
+}
+
+/* Winner Check */
+
+function checkWinner(player){
+
+    return winPatterns.some(pattern => {
+
+        return pattern.every(index => board[index] === player);
+
+    });
+
+}
+
+/* Draw Check */
+
+function isDraw(){
+
+    return board.every(cell => cell !== "");
+
+}
+
+/* Restart */
+
+function restartGame(){
+
+    board = ["","","","","","","","",""];
+
+    gameActive = true;
+
+    statusText.innerHTML = "Your Turn (X)";
+
+    cells.forEach(cell => {
+
+        cell.textContent = "";
+        cell.classList.remove("x","o");
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
